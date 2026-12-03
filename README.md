@@ -59,3 +59,32 @@ More?   http://localhost:3000/api/items/7
 Delete test: (Worked)
 
 curl -X DELETE http://localhost:3000/api/items/7
+
+## Project Description:
+The purpose of this project is to contain items representing my favorite video games, as well as submitted videogames for me to try.
+Moreover, the project serves as a demonstration for what I have learned throughout the course of my Internet Software Development class.
+## Features:
+This project is a one-page project that routes to different sections to display, add, and show current games in consideration.
+It possesses a favorite function, a filtering function, routing and the ability to add items to the page that others can view.
+## Technology:
+Uses: React, Typescript, Vite, Node.js, Cors are used in the project.
+The website is hosted on Render and is updated via GitHub.
+## Local Setup:
+To set up locally, clone the repository from GitHub, install npm, run 'npm install' in both the client flder and the server folder.
+Then start the backend in the server folder in a terminal with 'npm start', and run the frontend in client in a new terminal with 'npm start dev'
+## API Endpoints:
+The api endpoints, as well as their functionality are:
+GET /api/health (Returns {"status" : "ok"} under normal scenario)
+GET /api/items (Displays all items as json)
+GET /api/items/:id (Displays an individual item based on ID)
+POST /api/items (Allows for an item to be created.)
+PUT /api/items/:id (Updates an item based on the ID)
+DELETE /api/items/:id (Deletes an item based on the ID)
+## Deployment: 
+Frontend: https://citc2375-semester-project-andrewpowers.onrender.com
+Express API: https://citc2375-alpowers2-api.onrender.com
+The frontend reads 'VITE_API_URL' to find the API. If it isn't set, it
+defaults to 'http://localhost:3000', so no setup is needed for local use.
+## Known Limitation:
+The free render API that the website uses sleeps after inactivity, so waking up from sleep can take 30 seconds or more.
+Moreover, the site does not carry data permanently, and will lose any user-submitted games after it enters sleep.
