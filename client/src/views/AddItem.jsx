@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react';
+import { createItem } from '../api';
+
 
 export default function AddItem({ setItems }) {
   useEffect(() => {
     document.title = 'Andrew Powers Favorite Games Suggestion';
   }, []);
 
+const [error, setError] = useState('');
+const [submitting, setSubmitting] = useState(false);
+const [success, setSuccess] = useState(false);
 
 const [gameName, setGameName] = useState('');
 const [email, setEmail] = useState('');
@@ -22,38 +27,38 @@ function getSteamHeader(link) {
         : "/images/Unknown.jpg";
 }
 
-function handleSubmit(event) {
-    event.preventDefault();
+async function handleSubmit(event) {
+  event.preventDefault();
+  setError('');
+  setSuccess(false);
+  setSubmitting(true);
 
+  try {
+    // The server generates the id, so it is not sent here.
+    const created = await createItem({
+      name: gameName,
+      rating: parseFloat(rating),
+      type: 'User-Submitted Game',
+      link: link,
+      description: thoughts,
+      img: getSteamHeader(link),
+    });
 
+    setItems(currentItems => [...currentItems, created]);
 
-    try{
-      setItems(currentItems => {
-        const lastItem = currentItems[currentItems.length - 1];
-        const newId = lastItem ? lastItem.id + 1 : 1;
-        const newItem = {
-          id: newId,
-          name: gameName,
-          rating: parseFloat(rating),
-          type: "User-Submitted Game",
-          link: link,
-          description: thoughts,
-          img: getSteamHeader(link)
-        };
-        
-        createdItem = await createItem({newItem})
-
-        return [...currentItems, createdItem];
-      })
-    }
-    catch{
-      
-    }
-
-    
-    
-
-
+    setGameName('');
+    setRating('');
+    setLink('');
+    setThoughts('');
+    setEmail('');
+    setSuccess(true);
+  } catch (err) {
+    setError(
+      err instanceof Error ? err.message : 'Something went wrong. Please try again.'
+    );
+  } finally {
+    setSubmitting(false);
+  }
 }
 
   return (
@@ -121,7 +126,10 @@ function handleSubmit(event) {
             </label>
           </fieldset>
 
-          <input type="submit" value="Submit" />
+          {error && <p role="alert" style={{ color: 'crimson' }}>{error}</p>}
+          {success && <p role="status">Game added successfully!</p>}
+
+          <input type="submit" value={submitting ? 'Submitting...' : 'Submit'} disabled={submitting} />
         </form>
       </main>
 
