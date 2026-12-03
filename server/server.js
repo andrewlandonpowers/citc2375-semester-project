@@ -101,7 +101,6 @@ const items = [
         "description":"One of the most critically acclaimed rpgs of all time. It has gameplay like a mixture of Final Fantasy 10 and Paper Mario TTYD, and a story so grim, frustrating, and also confusing, but still amazing overall.",
     "img":"images/clair_obscur_header.jpg"},
 
-    {"id":6, "name":"Clair Obscur: Expedition 33", "type":"RPG", "rating":10, "link":"https://store.steampowered.com/app/1903340/Clair_Obscur_Expedition_33/" , "description":"One of the most critically acclaimed rpgs of all time. It has gameplay like a mixture of Final Fantasy 10 and Paper Mario TTYD, and a story so grim, frustrating, and also confusing, but still amazing overall.", "img":"images/clair_obscur_header.jpg"}
 ];
 
 // Implement your REST endpoints here.

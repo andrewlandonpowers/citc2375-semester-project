@@ -8,9 +8,6 @@ import { items as initialItems } from './data.js'; // is this still necessary?
 import './App.css';
 import { loadItems } from './api.ts';
 
-// I logged the array with JSON.stringify to convert it to json format. Obviously the console.log() is no longer here, but it was helpful to
-// not have to write the json myself.
-
 export default function App() {
 
     const [items, setItems] = useState([]);

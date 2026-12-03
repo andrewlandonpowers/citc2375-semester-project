@@ -25,28 +25,34 @@ function getSteamHeader(link) {
 function handleSubmit(event) {
     event.preventDefault();
 
-    setItems(currentItems => {
+
+
+    try{
+      setItems(currentItems => {
         const lastItem = currentItems[currentItems.length - 1];
         const newId = lastItem ? lastItem.id + 1 : 1;
-
         const newItem = {
-            id: newId,
-            name: gameName,
-            rating: parseFloat(rating),
-            type: "User-Submitted Game",
-            link: link,
-            description: thoughts,
-            img: getSteamHeader(link)
+          id: newId,
+          name: gameName,
+          rating: parseFloat(rating),
+          type: "User-Submitted Game",
+          link: link,
+          description: thoughts,
+          img: getSteamHeader(link)
         };
+        
+        createdItem = await createItem({newItem})
 
-        return [...currentItems, newItem];
-    });
+        return [...currentItems, createdItem];
+      })
+    }
+    catch{
+      
+    }
+
     
-    setGameName('');
-    setRating('');
-    setLink('');
-    setThoughts('');
-    setEmail('');
+    
+
 
 }
 
